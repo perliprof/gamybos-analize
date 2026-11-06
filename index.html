@@ -589,25 +589,27 @@ function renderGamyba() {
   const byDay = {};
   data.forEach(d => { if(!byDay[d.date]) byDay[d.date]=[]; byDay[d.date].push(d); });
   const allProds = [...new Set(data.flatMap(d=>Object.keys(d.prods)))].sort();
-  const thS = 'padding:6px 8px;background:#f2f2f7;font-weight:700;font-size:11px;text-align:left;white-space:nowrap;border-bottom:2px solid #e5e5ea';
-  const tdS = 'padding:5px 8px;font-size:12px;border-bottom:1px solid #f0f0f0';
+  const thS  = 'padding:6px 8px;background:#f2f2f7;font-weight:700;font-size:11px;text-align:left;white-space:nowrap;border-bottom:2px solid #e5e5ea';
+  const thSR = 'padding:6px 8px;background:#f2f2f7;font-weight:700;font-size:11px;text-align:right;white-space:nowrap;border-bottom:2px solid #e5e5ea';
+  const tdS  = 'padding:5px 8px;font-size:12px;border-bottom:1px solid #f0f0f0';
+  const tdSR = 'padding:5px 8px;font-size:12px;border-bottom:1px solid #f0f0f0;text-align:right;font-variant-numeric:tabular-nums';
   const thead = `<tr><th style="${thS}">Data</th><th style="${thS}">Pamaina</th>
-    ${allProds.map(p=>`<th style="${thS}">${escapeHtml(p)}</th>`).join('')}
-    <th style="${thS}">Viso m³</th><th style="${thS}">Krituliai kg</th><th style="${thS}">Dujos m³</th></tr>`;
+    ${allProds.map(p=>`<th style="${thSR}">${escapeHtml(p)}</th>`).join('')}
+    <th style="${thSR}">Viso m³</th><th style="${thSR}">Krituliai kg</th><th style="${thSR}">Dujos m³</th></tr>`;
   const tbody = Object.entries(byDay).sort(([a],[b])=>a.localeCompare(b)).flatMap(([date,shifts]) => {
     const dayM3 = shifts.reduce((s,d)=>s+d.m3,0);
     const rows = shifts.sort((a,b)=>a.shift-b.shift).map(d=>`<tr>
       <td style="${tdS}">${date.slice(5)}</td><td style="${tdS}">P${d.shift}</td>
-      ${allProds.map(p=>`<td style="${tdS};text-align:right">${d.prods[p]?.toFixed(1)||'—'}</td>`).join('')}
-      <td style="${tdS};font-weight:700;text-align:right">${d.m3.toFixed(1)}</td>
-      <td style="${tdS};text-align:right;color:#C0392B">${d.krituliai>0?d.krituliai.toFixed(0):'—'}</td>
-      <td style="${tdS};text-align:right">${d.gas>0?d.gas.toFixed(0):'—'}</td>
+      ${allProds.map(p=>`<td style="${tdSR}">${d.prods[p]?.toFixed(1)||'—'}</td>`).join('')}
+      <td style="${tdSR};font-weight:700">${d.m3.toFixed(1)}</td>
+      <td style="${tdSR};color:#C0392B">${d.krituliai>0?d.krituliai.toFixed(0):'—'}</td>
+      <td style="${tdSR}">${d.gas>0?d.gas.toFixed(0):'—'}</td>
     </tr>`).join('');
     const sumRow = shifts.length>1 ? `<tr style="background:#f8f8f8">
       <td style="${tdS};font-weight:800">${date.slice(5)}</td><td style="${tdS};font-weight:800;color:#555">Diena</td>
-      ${allProds.map(p=>`<td style="${tdS};font-weight:700;text-align:right">${shifts.reduce((s,d)=>s+(d.prods[p]||0),0).toFixed(1)}</td>`).join('')}
-      <td style="${tdS};font-weight:800;text-align:right;color:#1A7A4A">${dayM3.toFixed(1)}</td>
-      <td style="${tdS}"></td><td style="${tdS}"></td>
+      ${allProds.map(p=>`<td style="${tdSR};font-weight:700">${shifts.reduce((s,d)=>s+(d.prods[p]||0),0).toFixed(1)}</td>`).join('')}
+      <td style="${tdSR};font-weight:800;color:#1A7A4A">${dayM3.toFixed(1)}</td>
+      <td style="${tdSR}"></td><td style="${tdSR}"></td>
     </tr>` : '';
     return [rows, sumRow];
   });
