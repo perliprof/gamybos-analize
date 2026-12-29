@@ -261,6 +261,7 @@ async function loadGamyba() {
       .replace(/ų/g,'u').replace(/ū/g,'u').replace(/į/g,'i').replace(/ą/g,'a')
       .replace(/0-1\s+mm/g,'0-1mm');
     const hdrs = rows[0].map(normalizeH);
+    hdrs[0] = 'date';
     const n = v => parseFloat(String(v||'').replace(',','.')) || 0;
     const M3_COLS = [...new Set(hdrs.filter(h => /^produktas .+ m3$/.test(h)))];
     const RAW_COLS = [...new Set(hdrs.filter(h => /zaliava kg$/.test(h)))];
